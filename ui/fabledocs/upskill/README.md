@@ -26,7 +26,7 @@ This is the **shadcn/ui monorepo** — the source of ui.shadcn.com and the `shad
 
 ## Conventions
 
-- **File anchors** — `path:line-line` or relative markdown links. Anchors were verified against the working tree on 2026-07-11 (see [verification log](09-reference/verification-log.md)). If a line drifted, search the symbol.
+- **File anchors** — `path:line-line` or relative markdown links. Anchors were verified against the working tree on 2026-07-11 (see [verification log](09-reference/verification-log.md)). They were re-checked on 2026-10-06 against the single snapshot commit: all link targets exist, and the risk-register and critique anchors still hold. If a line drifted, search the symbol.
 - **Fake code is labeled** — every illustrative snippet not from this repo starts with `// Illustrative fake code: not from this repo`. Unlabeled code is real.
 - **Commands** — marked **verified** (actually run) or **inferred** (read from `package.json`/CI). In this pass, nearly everything is inferred; CI runs `pnpm test` for real.
 - **Drills grade themselves** — each drill ends with Basic/Solid/Strong criteria. Grade honestly; the gap between Solid and Strong is exactly the junior→mid gap.

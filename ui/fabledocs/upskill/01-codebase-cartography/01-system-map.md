@@ -60,7 +60,7 @@ The site imports the CLI **as a library** (`shadcn/schema`, `shadcn/utils` — [
 **Public (breaking these breaks strangers):**
 - CLI argv surface: command names/flags ([index.ts:32-45](../../../packages/shadcn/src/index.ts#L32-L45)).
 - Registry item JSON shape: [`registryItemSchema`](../../../packages/shadcn/src/registry/schema.ts#L179-L191) — thousands of third-party registries publish against it. Note the sync warning comment at [schema.ts:3-4](../../../packages/shadcn/src/registry/schema.ts#L3-L4).
-- Package exports: `shadcn/{registry,schema,mcp,utils,icons,preset}` ([package.json:30-62](../../../packages/shadcn/package.json#L30-L62)).
+- Package exports: `shadcn/{registry,schema,mcp,utils,icons,preset}` plus the `shadcn/tailwind.css` style export ([package.json:30-62](../../../packages/shadcn/package.json#L30-L62)).
 - Registry URL layout: `/r/styles/{style}/{name}.json`, `/r/index.json`, `/r/registries.json`, `/r/colors/{base}.json` ([constants.ts:43-45](../../../packages/shadcn/src/registry/constants.ts#L43-L45), [api.ts:162-207](../../../packages/shadcn/src/registry/api.ts#L162-L207)).
 - MCP tool names/schemas ([mcp/index.ts:33-120](../../../packages/shadcn/src/mcp/index.ts#L33-L120)).
 - `components.json` format ([rawConfigSchema, schema.ts:28-62](../../../packages/shadcn/src/registry/schema.ts#L28-L62)) — it's `.strict()`, so *adding* fields is breaking for old CLIs reading new configs. Sit with that one.

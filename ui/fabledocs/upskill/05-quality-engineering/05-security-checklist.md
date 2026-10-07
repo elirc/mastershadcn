@@ -11,7 +11,7 @@ This tool writes code into people's machines from remote sources — its threat 
 | Secret leakage | Yes | registry auth tokens | `${ENV}` placeholders only in committed config ([env.ts](../../../packages/shadcn/src/registry/env.ts)); values from untracked `.env`; names-not-values in items |
 | SSRF | Partial | CLI fetches user/registry-specified URLs | it's a client tool run by the URL's owner — the *user* chooses registries; risk is a malicious registry redirecting, mitigated by per-URL header scoping ([context.ts](../../../packages/shadcn/src/registry/context.ts)) so tokens don't follow redirects to other hosts |
 | Injection (shell) | Yes | package-manager spawns | uses execa/array-args (not string shell) — audit any new `spawn`/`exec` for interpolation |
-| XSS | Site only | docs render MDX + component source | source is server-highlighted to nodes, not `dangerouslySetInnerHTML` of user input; MDX is repo-authored, not user-submitted |
+| XSS | Site only | docs render MDX + component source | source is highlighted server-side by shiki (`codeToHtml`, [highlight-code.ts](../../../apps/v4/lib/highlight-code.ts)), and the resulting HTML string is injected with `dangerouslySetInnerHTML` ([component-source.tsx:111](../../../apps/v4/components/component-source.tsx#L111), [block-viewer.tsx:363](../../../apps/v4/components/block-viewer.tsx#L363)). That is safe only because the input is repo-authored source and MDX, not user-submitted. Any future user-supplied code path would turn it into a stored-XSS sink |
 | CSRF | No | no authenticated mutating web endpoints | the site is static + read-only search |
 | Open redirect | Low | v0 URL handling ([builder.ts:149-162](../../../packages/shadcn/src/registry/builder.ts#L149-L162)) | validate host expectations if extending |
 | Dependency risk | Yes | the CLI's own deps + what it installs for users | lockfile pinned; `add` installs registry-declared npm deps — those are *attacker-influenceable* if the registry is malicious (within the trust decision) |
@@ -27,7 +27,7 @@ This tool writes code into people's machines from remote sources — its threat 
 
 ## Pre-merge security checklist (for any PR here)
 
-- [ ] New file-write path calls `isSafeTarget` on every target *before* writing (grep the callers — currently one; new writers must join it).
+- [ ] New file-write path calls `isSafeTarget` on every target *before* writing (grep the callers. Today there is one: `validateFilesTarget` in [add-components.ts:447-462](../../../packages/shadcn/src/utils/add-components.ts#L447-L462), invoked at L100 and L190. `updateFiles` itself does not re-check, so new writers must route through it).
 - [ ] No new prompt without a `--yes`/`silent`/CI bypass (CI-hang is also availability).
 - [ ] No secret value logged; error messages don't echo tokens/headers ([fetcher.ts:70-92](../../../packages/shadcn/src/registry/fetcher.ts#L70-L92) logs server *detail*, never request headers — keep it that way).
 - [ ] New `spawn`/`exec` uses array args, never string interpolation of user/registry data.

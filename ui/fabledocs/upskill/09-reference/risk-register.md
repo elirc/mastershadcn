@@ -2,6 +2,16 @@
 
 Each row is a **hypothesis with evidence**, not a proven bug — this is a freshly-cloned repo studied statically (see [verification log](verification-log.md)). "Confidence" states how sure we are of the *observation*; impact/likelihood are judgment. Use these as investigate-first tickets, not as facts to repeat in an interview.
 
+> **Status 2026-10-06:** I re-read every anchor in this table against the code (static only, nothing executed). All 13 rows still describe the code accurately:
+> - **R1:** the "cannot be overridden" comment is at `constants.ts:42`. The spreads that let user config override builtins are at `builder.ts:36` and `api.ts:154-158`.
+> - **R2:** the drive-letter check runs from `is-safe-target.ts:77` (regex) to `:81` (`startsWith(cwd)` with no separator). The POSIX branches at `:89` and `:95` still append `path.sep`.
+> - **R3:** the cache set is at `fetcher.ts:122` and has no eviction on rejection.
+> - **R5:** the bare `catch` is at `resolver.ts:464-467`.
+> - **R10:** the `continue` is at `build.ts:79`.
+> - **R13:** the `[^}]+` regex is at `helpers.ts:107`.
+>
+> The repo now has one snapshot commit. That gives no upstream history, so "fixed since?" questions still need a check against upstream shadcn-ui/ui.
+
 | ID | Risk | Evidence (anchor) | Impact | Likelihood | Suggested test | Suggested fix | Confidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | R1 | Comment says built-in registries "cannot be overridden," but user config is spread *after* builtins, so a committed `components.json` could silently redirect `@shadcn` fetches | [constants.ts:42](../../../packages/shadcn/src/registry/constants.ts#L42) vs [builder.ts:36](../../../packages/shadcn/src/registry/builder.ts#L36), [api.ts:153-159](../../../packages/shadcn/src/registry/api.ts#L153-L159) | Medium (trust redirection) or None (if intentional) | Unknown | assert whether `@shadcn` in user config is honored or ignored | reconcile comment↔code after asking maintainers | High (contradiction confirmed); intent unknown |

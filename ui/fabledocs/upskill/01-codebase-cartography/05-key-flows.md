@@ -65,7 +65,7 @@ Trace:
 
 Identity subtlety: items are keyed by `name` + SHA-256 of their source ([computeItemHash, resolver.ts:578-590](../../../packages/shadcn/src/registry/resolver.ts#L578-L590)) so two different registries can both ship a `button` without colliding. Ambiguous dependency matches just take the first ([674-687](../../../packages/shadcn/src/registry/resolver.ts#L674-L687)) — a documented-in-code shrug worth discussing.
 
-Tests that cover it: [`resolver.test.ts`](../../../packages/shadcn/src/registry/resolver.test.ts) (2,403 lines — the repo's largest test file; the ratio to its 743-line subject tells you where the authors think the risk is).
+Tests that cover it: [`resolver.test.ts`](../../../packages/shadcn/src/registry/resolver.test.ts) (2,403 lines — second only to [`update-files.test.ts`](../../../packages/shadcn/test/utils/updaters/update-files.test.ts) at 2,604; the ratio to its 743-line subject tells you where the authors think the risk is).
 
 What juniors usually miss: why sort at all — "just install in fetch order" breaks themes-before-components and deps-before-dependents.
 What seniors notice: cycles don't fail the install (availability chosen over strictness), and the deepmerge order dependency is an invariant enforced only by the sort above it.
@@ -168,7 +168,7 @@ Trace:
 Tests: none direct (UI is verified by capture scripts [capture-registry.mts](../../../apps/v4/scripts/capture-registry.mts) and reviewers' eyes). "No direct coverage found" — say exactly that in a review.
 
 What juniors usually miss: `ComponentPreview` is a server component *because it has no hooks* — the split isn't file-organizational, it's capability-driven.
-What seniors notice: the code viewer receives pre-highlighted server-rendered nodes as children/props, so shiki never ships to the browser; and the iframe boundary is a deliberate CSS blast-radius control.
+What seniors notice: the code viewer receives source that the server has already highlighted. Shiki's `codeToHtml` output is injected via `dangerouslySetInnerHTML` in [component-source.tsx:111](../../../apps/v4/components/component-source.tsx#L111) and passed down as props, so shiki never ships to the browser. The tradeoff is that the HTML sink is safe only because its input is repo-authored; and the iframe boundary is a deliberate CSS blast-radius control.
 
 Interview angle: "Where do you put the server/client boundary in RSC?" — answer with this exact composition: server parent renders heavy content, client child owns one boolean.
 
@@ -222,7 +222,7 @@ Trace:
 | Step | Owner | File | What happens | Data shape | Risk |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Script | [package.json:40](../../../package.json#L40) | `registry:build` → `start-server-and-test v4:dev :4000 test:dev` | shell pipeline | test correctness depends on fresh registry build |
-| 2 | CI | [test.yml:11-13, 42-48](../../../.github/workflows/test.yml#L42-L48) | Node 22 + pnpm 9.0.6 + Bun; `pnpm test` on every PR | — | three runtimes to keep in sync |
+| 2 | CI | [test.yml:19-29, 42-48](../../../.github/workflows/test.yml#L19-L48) | Node 22 + pnpm 9.0.6 + Bun; `pnpm test` on every PR | — | three runtimes to keep in sync |
 | 3 | Fixture | [helpers.ts:18-28](../../../packages/tests/src/utils/helpers.ts#L18-L28) | copy `fixtures/next-app` to a temp dir named with pid+uuid | dir path | unique dirs = parallel-safe **isolation** |
 | 4 | Exec | [helpers.ts:30-67](../../../packages/tests/src/utils/helpers.ts#L30-L67) | `execa node dist/index.js <args>` with `CI=true`, `FORCE_COLOR=0`, 60s timeout, `reject: false` | `{stdout, stderr, exitCode}` | testing the built artifact, not the TS source — build staleness can confuse you |
 | 5 | Env | [helpers.ts:82-89](../../../packages/tests/src/utils/helpers.ts#L82-L89) | `REGISTRY_URL=http://localhost:4000/r`, `SHADCN_TEMPLATE_DIR` | env | same env seam as dev (Flow 1's boundary, reused) |

@@ -2,6 +2,8 @@
 
 Running log of what was inspected while authoring this curriculum. Date: 2026-07-11. All inspection was static (file reads); no install or build was run in this environment, so every command in the curriculum is marked **inferred** unless noted. The repo has **no git commits** (`git log` fails: "branch 'main' does not have any commits yet"), so no history-based claims are made anywhere.
 
+> **Status 2026-10-06:** the "no commits" note above is frozen history. The clone now has a single snapshot commit ("Back up Desktop workspace snapshot"), which records the working tree but carries no upstream shadcn history — history-based claims are still out of scope. A static re-check on 2026-10-06 confirmed every relative link target in the curriculum exists, and every `#L` range falls inside its file. All 13 risk-register anchors and the architecture-critique anchors still point at the cited code. Version pins still hold: `shadcn` 4.7.0, `next` 16.1.6, `react` 19.2.3, pnpm 9.0.6, turbo ^1.9.9, vitest ^2.1.9. Corrections made in this pass: the workflow count (7, not 6), a few off-by-one line counts below, the "largest test file" claim in Flow 2, the icon-package count in 05/04, and the XSS row in the security checklist.
+
 ## Commands run
 
 | Command | Result |
@@ -9,18 +11,18 @@ Running log of what was inspected while authoring this curriculum. Date: 2026-07
 | `ls` at repo root, `apps/`, `packages/`, `templates/`, `scripts/` | Verified workspace layout: `apps/v4`, `packages/shadcn`, `packages/tests`, 10 templates |
 | `git log --oneline -5` | Fails — no commits exist in this clone |
 | `wc -l` over `packages/shadcn/src/**` and key app files | Line counts used to size anchors (e.g. `resolver.ts` = 743 lines, `update-files.ts` = 1130, `init.ts` = 1017, `build-registry.mts` = 1344) |
-| `ls .github/workflows` | 6 workflows: code-check, issue-stale, prerelease-comment, release, signed-commits, test, validate-registries |
+| `ls .github/workflows` | 7 workflows: code-check, issue-stale, prerelease-comment, release, signed-commits, test, validate-registries |
 
 ## Files read in full
 
 - `package.json` (root), `apps/v4/package.json`, `packages/shadcn/package.json`
-- `packages/shadcn/src/index.ts` (CLI entry, 53 lines)
-- `packages/shadcn/src/commands/add.ts` (375 lines), `commands/build.ts` (100 lines)
-- `packages/shadcn/src/utils/add-components.ts` (463 lines)
+- `packages/shadcn/src/index.ts` (CLI entry, 52 lines)
+- `packages/shadcn/src/commands/add.ts` (374 lines), `commands/build.ts` (100 lines)
+- `packages/shadcn/src/utils/add-components.ts` (462 lines)
 - `packages/shadcn/src/registry/resolver.ts` (743 lines), `fetcher.ts` (167), `builder.ts` (162), `config.ts` (37), `env.ts` (15), `parser.ts` (24), `context.ts` (24), `namespaces.ts` (63), `search.ts` (174), `api.ts` (343), `constants.ts` (184), `schema.ts` (317)
 - `packages/shadcn/src/utils/is-safe-target.ts` (98), `utils/updaters/update-env-vars.ts` (108), `utils/transformers/index.ts` (72)
 - `packages/shadcn/src/mcp/utils.ts` (132)
-- `apps/v4/lib/blocks.ts` (72), `apps/v4/lib/registry.ts` (333)
+- `apps/v4/lib/blocks.ts` (72), `apps/v4/lib/registry.ts` (332)
 - `apps/v4/registry/new-york-v4/ui/button.tsx` (64)
 - `apps/v4/components/component-preview.tsx` (127), `component-preview-tabs.tsx` (267)
 - `apps/v4/app/api/search/route.ts` (5)

@@ -8,7 +8,7 @@
 | turbo 1.x | task runner across workspaces (`build`, `dev`, `lint`, `typecheck` cascade) | [package.json:16-35](../../../package.json#L16-L35), [turbo.json](../../../turbo.json) |
 | tsup | bundles the CLI to `dist/` (ESM) | [packages/shadcn/package.json:65-66](../../../packages/shadcn/package.json#L65-L66), [tsup.config.ts](../../../packages/shadcn/tsup.config.ts) |
 | Next.js 16 (turbopack dev) | the site | [apps/v4/package.json:7, 63](../../../apps/v4/package.json#L63) |
-| **Bun** | runs the registry build script only | `bun run ./scripts/build-registry.mts` ([apps/v4/package.json:17](../../../apps/v4/package.json#L17)); CI installs it ([test.yml:42-43](../../../.github/workflows/test.yml#L42-L43)) |
+| **Bun** | runs the registry build script (plus the `test:apps` builder) | `bun run ./scripts/build-registry.mts` ([apps/v4/package.json:17](../../../apps/v4/package.json#L17)); `bun run ./scripts/build-test-app.mts` ([L21](../../../apps/v4/package.json#L21)); CI installs it ([test.yml:42-43](../../../.github/workflows/test.yml#L42-L43)) |
 | tsx | runs the other v4 scripts (icons, capture, validate) | [apps/v4/package.json:16-20](../../../apps/v4/package.json#L16-L20) |
 | vitest 2 | unit + integration tests | [vitest.workspace.ts](../../../vitest.workspace.ts), per-package `vitest.config.ts` |
 | start-server-and-test | choreographs server-dependent test runs | [package.json:40](../../../package.json#L40) |

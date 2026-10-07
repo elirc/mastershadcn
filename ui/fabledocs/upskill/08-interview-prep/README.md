@@ -24,6 +24,6 @@ Total: 39 question cards across files 01-03 (well over 60% repo-anchored), plus 
 
 ## The golden rule
 
-Answer every technical question with **a concrete example, a tradeoff, and a failure mode** — never just a definition. "The event loop is single-threaded" is a definition; "this repo's fetch cache uses the single-threaded event loop as a lock to dedupe concurrent requests — but a rejected promise stays cached, which is a real bug under the MCP server" is a mid-to-senior answer. Same fact, completely different signal. This repo is your evidence locker; use it.
+Answer every technical question with **a concrete example, a tradeoff, and a failure mode** — never just a definition. "The event loop is single-threaded" is a definition; "this repo's fetch cache uses the single-threaded event loop as a lock to dedupe concurrent requests — but a rejected promise stays cached, which becomes a latent bug once the MCP server keeps the process alive (risk R3, confirmed by reading, not reproduced)" is a mid-to-senior answer. Same fact, completely different signal. This repo is your evidence locker; use it.
 
 Cross-links: every `02-...` stack file ends with an "Interview angle" pointing here; every ticket/project has an "Interview story potential" line feeding file 06.

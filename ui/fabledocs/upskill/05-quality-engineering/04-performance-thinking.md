@@ -28,7 +28,7 @@ Rule zero: **measure first**. Every hotspot below is a *hypothesis with evidence
 - **N+1 analog**: grep `for` + `await fetch` (search.ts loop); or watch the local registry's access log during one command.
 - **Serial-async**: grep `await` inside loops, then classify each as required-ordering vs accidental (this repo has both, deliberately — [02/01](../02-stack-and-language-mastery/01-language-runtime-model.md)).
 - **Expensive renders**: near-zero client JS by design; the audit is "what carries `"use client"` and why" ([02/02 drill](../02-stack-and-language-mastery/02-framework-mental-models.md)).
-- **Oversized bundles**: `next build` output per route; suspects are icon libraries (seven icon packages in [apps/v4/package.json:32-37](../../../apps/v4/package.json#L32-L37)) — are they tree-shaken? Measure, don't assume.
+- **Oversized bundles**: `next build` output per route; suspects are icon libraries (six icon packages covering five libraries: hugeicons ×2, phosphor, remixicon and tabler at [apps/v4/package.json:32-37](../../../apps/v4/package.json#L32-L37), plus `lucide-react` at [L61](../../../apps/v4/package.json#L61)) — are they tree-shaken? Measure, don't assume.
 - **Unbounded queries analog**: no DB, but "fetch whole index" and "read all block files" are the same shape — look for pagination/limits at data edges ([search pagination exists](../../../packages/shadcn/src/registry/search.ts#L47-L58); index fetch has none).
 
 ## Drill

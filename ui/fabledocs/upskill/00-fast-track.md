@@ -62,4 +62,4 @@ Open these ten files **in this order**. Predict before each: "what does this fil
 
 ## What the fast path skips
 
-Monorepo workspace routing, the registry build pipeline ([build-registry.mts](../../apps/v4/scripts/build-registry.mts)), namespaced third-party registries and auth, the MCP server, fonts/RTL/icon transforms, migrations, and all of interview prep. That's the other 50 files of this curriculum.
+Monorepo workspace routing, the registry build pipeline ([build-registry.mts](../../apps/v4/scripts/build-registry.mts)), namespaced third-party registries and auth, the MCP server, fonts/RTL/icon transforms, migrations, and all of interview prep. That's the other 52 files of this curriculum.

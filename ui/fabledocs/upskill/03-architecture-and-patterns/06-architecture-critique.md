@@ -2,6 +2,8 @@
 
 The senior exercise: praise precisely, criticize constructively, and cost every recommendation. Confirmed observations are anchored; hypotheses are labeled. This file doubles as system-design interview prep — pair it with [08/04](../08-interview-prep/04-system-design-from-this-repo.md).
 
+> **Status 2026-10-06:** a static re-check confirmed that every anchor below still points at the cited code (snapshot commit, not upstream HEAD): fetcher Accept header at L54, the `./schema` export at L39-42, `REGISTRY_URL` at L4-5, `resolver.test.ts` at 2,403 lines, and `zod-to-json-schema` at L116, which is still imported only by `mcp/index.ts`. None of risks 1–7 has been resolved in this tree.
+
 ## Strongest design choices (defend these in an interview)
 
 1. **Static registry, versioned media type in reserve.** Zero-marginal-cost reads, CDN availability, and the `application/vnd.shadcn.v1+json` Accept header ([fetcher.ts:54](../../../packages/shadcn/src/registry/fetcher.ts#L54)) keeps an evolution path open. Confidence: confirmed.
